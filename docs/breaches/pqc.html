@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post-quantum cryptography | Data Protection</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="container guide"><nav aria-label="Main"><a class="brand" href="index.html"><svg width="29" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="M9 21v-6m7 9V10m7 11v-8"/></svg>Data Protection</a><div><a href="index.html">Breach dashboard</a><a href="encryption-stack.html">Encryption stack</a><a href="ai-security.html">AI security</a><a href="pqc.html" aria-current="page">PQC</a><a href="security-news.html">Security news</a></div></nav>
+<main><h1>Post-quantum cryptography</h1>
+
+<p class="intro">A hospital sends an encrypted medical file to a partner today. The patient expects privacy for decades. What happens if someone saves a copy of the transmission?</p>
+<h2>Harvest now, decrypt later</h2>
+<div class="journey">
+<section><small>01 / Today</small><h3>Collect</h3><p>An unauthorized observer records encrypted data and the associated key exchange. The contents remain unreadable today.</p></section>
+<section><small>02 / Over time</small><h3>Keep the copy</h3><p>The hospital updates its systems. Those upgrades protect new transfers, but they cannot change a copy already in someone else’s hands.</p></section>
+<section><small>03 / In the future</small><h3>Potential disclosure</h3><p>If a sufficiently capable quantum computer becomes available, some older public-key protections could fail while the patient’s information is still sensitive.</p></section>
+</div>
+<p>Post-quantum cryptography (PQC) uses algorithms designed to resist attacks from both conventional and quantum computers. They run on conventional hardware. The timing of a capable quantum computer is uncertain, but the confidentiality period for a record starts when it leaves your system.</p>
+<section class="story"><h2>Which project should go first?</h2>
+<p>Imagine a partner gateway that takes three years to replace and carries records that must stay private for 15 years. A file sent just before replacement could still need protection 18 years from today. Compare that window with a daily public weather bulletin. The bulletin’s authenticity matters, but its contents are already public.</p>
+<p>Use the time needed to migrate and the lifetime of the data to set priorities. The 18 years in this example describe a business requirement, not a prediction of quantum capability.</p></section>
+<h2>What changes if the file already uses AES?</h2>
+<p>In envelope encryption, a symmetric key encrypts the file using AES. A separate mechanism protects that data key when the sender shares it with a recipient. If an inventory records only “AES,” it misses how the recipient gets the key.</p>
+<div class="split pair">
+<article><small>Confidentiality</small><h2>Protecting the data key</h2>
+<p>A legacy workflow might wrap the data key using RSA. In a post-quantum design, ML-KEM establishes a shared secret. A supported protocol can derive a wrapping key from that secret and use it to protect the data key. AES can continue to protect the file.</p>
+<a href="https://markbwarner.github.io/warnerscorner/pqc/ml-kem-wrap-blog.html">Read the ML-KEM wrapping example ↗</a></article>
+<article><small>Authenticity</small><h2>Trusting an update</h2>
+<p>A device needs to verify that an update came from its publisher. This is a signature problem. Inventory signing services, certificates and the devices that verify updates. NIST’s first post-quantum signature standards cover ML-DSA and SLH-DSA.</p>
+<a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Explore NIST’s PQC standards ↗</a></article></div>
+<aside class="press"><small>The Wall Street Journal · Opinion</small><h2>Post-Quantum Cryptography—Now</h2>
+<p>In his commentary, Jim Himes argues that delays could put financial transactions, health records and private communications at risk. He calls attention to equipment such as routers and firewalls that may need replacement. Ask each supplier which installed models can migrate through software updates and which require new hardware.</p></aside>
+<h2>From discovery to a migration plan</h2>
+<ol class="plan">
+<li><b>Build a Cryptographic Bill of Materials (CBOM).</b> Inventory the algorithms, libraries, protocols and certificates each system uses. Record where each one is used and who owns the system. Start with the <a href="https://markbwarner.github.io/warnerscorner/#scanner">Application PQC Readiness Scanner guides</a>, then validate the findings with application teams. Include appliances, managed services and partner connections that a source code review may miss.</li>
+<li><b>Prioritize the data.</b> Record how long each data set must stay private, where copies travel and how long each dependency takes to replace. Track signing dependencies separately.</li>
+<li><b>Pilot one exchange.</b> Choose a partner workflow. Test supported implementations for interoperability, performance, recovery and rollback. Assign an owner and a target date before expanding the rollout.</li>
+</ol>
+<p><a href="https://cpl.thalesgroup.com/blog/encryption/kickstart-pqc-preparation-year-of-quantum">Thales preparation guide</a> · <a href="https://www.brighttalk.com/webcast/2037/672785">PQC webcast</a> · <a href="https://cpl.thalesgroup.com/data-protection">Discuss data protection with Thales</a> · <a href="https://markbwarner.github.io/warnerscorner/#pqc">PQC Guides ↗</a></p>
+<a href="security-news.html">Read security news →</a>
+</main></div></body></html>

@@ -10,6 +10,7 @@ Each document includes a summary and a link to the hosted content.
 
 - [Crypto Agility](#agility) (`agility/`)
 - [AI and RAG Data Protection](#ai) (`ai/`)
+- [Data Breaches and Cost Impact](#breaches) (`breaches/`)
 - [Cloud Key Control and Data Governance](#cckm) (`cckm/`)
 - [CRDP Design, Implementation, and Operations](#crdp) (`crdp/`)
 - [Database, Analytics, and Secure AI](#database) (`database/`)
@@ -94,6 +95,20 @@ _Interactive report · `ai/reports/a2a-dashboard.html`_
 [A2A Security Operations Dashboard](https://markbwarner.github.io/warnerscorner/ai/reports/a2a-dashboard.html) — An offline dashboard for saved insurance and travel security events. Environment, category, status, and text filters support review of identity violations, runtime outcomes, latency, protection activity, and event details.
 
 [https://markbwarner.github.io/warnerscorner/ai/reports/a2a-dashboard.html](https://markbwarner.github.io/warnerscorner/ai/reports/a2a-dashboard.html)
+
+<a id="breaches"></a>
+
+## Data Breaches and Cost Impact
+
+Explore breach incidents, their reported consequences, and related data-protection topics.
+
+### Data Breaches & Cost Impact Dashboard
+
+_Interactive dashboard · `breaches/index.html`_
+
+[Data Breaches & Cost Impact Dashboard](https://markbwarner.github.io/warnerscorner/breaches/index.html) — Explore selected high-profile breaches by organization, sector, attack method, and data sensitivity. Compare reported fines and settlements with modeled business-cost estimates, and follow the dashboard navigation to encryption, AI security, PQC, and security news.
+
+[https://markbwarner.github.io/warnerscorner/breaches/index.html](https://markbwarner.github.io/warnerscorner/breaches/index.html)
 
 <a id="cckm"></a>
 

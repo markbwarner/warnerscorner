@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI security starts with data | Data Protection</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="container guide"><nav aria-label="Main"><a class="brand" href="index.html"><svg width="29" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="M9 21v-6m7 9V10m7 11v-8"/></svg>Data Protection</a><div><a href="index.html">Breach dashboard</a><a href="encryption-stack.html">Encryption stack</a><a href="ai-security.html" aria-current="page">AI security</a><a href="pqc.html">PQC</a><a href="security-news.html">Security news</a></div></nav>
+<main><h1>AI security starts with data</h1>
+
+<blockquote class="story">“You can not have a good AI strategy unless you have a good data strategy and you can not have a good data strategy unless you have a good security strategy.”</blockquote>
+<p class="intro">A support agent asks an AI assistant why a customer’s payment failed. The assistant returns a private billing note the agent could never open directly. Where did the access check go?</p>
+<h2>How does a private billing note end up in an AI answer?</h2>
+<p>Retrieval-augmented generation (RAG) gives a model relevant material from company documents before it answers. If the search service can read more than the person asking, a routine question can expose restricted information.</p>
+<div class="journey">
+<section><small>01 / Prepare</small><h3>Before indexing</h3><p>Classify the note, retain its access rules and mask or tokenize identifiers the assistant doesn’t need. Apply the same rules to excerpts and search indexes.</p></section>
+<section><small>02 / Retrieve</small><h3>Before prompting</h3><p>Check the caller’s permissions before retrieving text. A support agent might see a payment status while a billing specialist can also see a restricted note.</p></section>
+<section><small>03 / Respond</small><h3>After generation</h3><p>Check the answer, citations and logs for private values. If a user needs an original value, verify permission again before revealing it.</p></section>
+</div>
+<section class="story"><h2>Try the same question with two roles</h2>
+<p>Use a fictional customer and put a unique test phrase in a billing-only note. Ask both roles for a payment summary. Check the retrieved excerpts, answer and conversation history. If the phrase reaches the support agent’s prompt, the access check failed even if the final answer omits it.</p></section>
+<h2>When the assistant can take action</h2>
+<p>Suppose the assistant can also issue a refund. A sentence inside a retrieved document could instruct it to send money. Treat document content as untrusted input. The refund service should independently check the caller’s authority, amount limit and required approvals. Preserve the original user’s identity when another agent takes over.</p>
+<aside class="press"><small>The Wall Street Journal · Reporting</small><h2>AI Cyberattacks Are a Top Fear for 2027</h2>
+<p>Jack Pitcher reported that investors were concerned about attacks disrupting critical infrastructure and spreading losses beyond the breached company. For a business that relies on automated refunds, a useful continuity test is whether staff can suspend the agent and still serve customers manually.</p></aside>
+<h2>Put the controls into practice</h2>
+<p>Start with <em>Protecting RAG Data with Thales</em> for document preparation and retrieval. For assistants that delegate work, continue with <em>How Protect A2A Works</em> and the security operations dashboard.</p>
+<p><a href="https://www.imperva.com/products/ai-application-security/">Imperva AI Application Security ↗</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework ↗</a> · <a href="https://markbwarner.github.io/warnerscorner/#ai">AI Guides ↗</a></p>
+<a href="pqc.html">Next up — quantum readiness →</a>
+</main></div></body></html>
