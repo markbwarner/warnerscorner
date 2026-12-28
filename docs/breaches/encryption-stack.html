@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The encryption stack | Data Protection</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="container guide"><nav aria-label="Main"><a class="brand" href="index.html"><svg width="29" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="M9 21v-6m7 9V10m7 11v-8"/></svg>Data Protection</a><div><a href="index.html">Breach dashboard</a><a href="encryption-stack.html" aria-current="page">Encryption stack</a><a href="ai-security.html">AI security</a><a href="pqc.html">PQC</a><a href="security-news.html">Security news</a></div></nav>
+<main><h1>The encryption stack</h1>
+
+<p class="intro">“Are we encrypting our data?” The security lead says yes. The CISO moves on. One more question could change the answer.</p>
+<section class="story"><h2>Who can still read a customer record?</h2>
+<p><b>Security lead</b> Every drive is encrypted. Our vendors use the Key Management Interoperability Protocol (KMIP) to work with our key manager. A technician who takes a retired drive home can’t read it without the key.</p>
+<p><b>CISO</b> What if a contractor signs in with a database administrator’s account and exports the customer table?</p>
+<p><b>Security lead</b> The server has already unlocked the drive. If the account can read every row, disk encryption won’t stop that export.</p>
+<p><b>CISO</b> Let’s test what that account can export and who can decrypt the sensitive fields.</p></section>
+<h2 id="defense">Six layers of defense</h2>
+<a class="compare" href="#matrix">Compare risk and impact ↓</a>
+<p>Select a layer to see what it protects, what could still be exposed and how to test it.</p>
+<div class="split stack"><div><div id="layers" role="group" aria-label="Encryption layers"></div>
+<a class="base" href="#keys">Key management <small>Supports all six layers ↓</small></a></div>
+<article id="focus" aria-live="polite"></article></div>
+<section id="matrix">
+<h2>Encryption stack risk matrix</h2>
+<p>A stolen drive can expose an entire volume. A stolen login can give someone access to the same records while the drive stays in the data center. Which path is more likely in your environment, and how much could someone read?</p>
+<p>Verizon’s <a href="https://www.verizon.com/business/resources/T7a6/reports/2025-dbir-data-breach-investigations-report.pdf#page=52">2025 Data Breach Investigations Report, figure 56</a> groups breaches by attack pattern. Stolen credentials appeared in <strong>88% of the 1,021 basic web application breaches</strong> analyzed in that figure. The report does not assign each breach to a failed encryption layer.</p>
+<div class="matrix-note"><strong>How to read the estimates</strong>
+<p>The workbook estimates that physical drive theft accounts for roughly 1–2% of breaches. Its application estimate counts attack attempts, including unsuccessful ones. These illustrative shares have different denominators. They cannot be added together or used to predict your organization’s probability of a breach.</p>
+</div>
+<p>Expand a layer to see the threat, the reasoning behind the impact rating and the technologies involved.</p>
+<div class="risk-grid risk-head" aria-hidden="true"><span>Layer</span><span>Estimated share</span><span>Potential impact</span><span>Implementation Effort</span></div>
+<div id="risk-rows"></div>
+</section>
+<section id="keys">
+<h2>Foundational layer — key management</h2>
+<p>Every layer depends on how you generate, store, use, rotate and retire keys. In the contractor example, separating the database from its keys only helps if the contractor also lacks permission to request decryption.</p>
+<div class="split pair">
+<article><small>01 / Dedicated key storage</small><h2>Where do the keys live?</h2>
+<p>Keep raw keys out of application code and configuration files. Use a dedicated key management system (KMS), a hardware security module (HSM) or an operating system keystore. Choose one that fits the workload and its recovery requirements.</p>
+<p>Give each service only the operations it needs. Keep key administration separate from the right to decrypt customer data, and log each request.</p>
+<a href="https://cpl.thalesgroup.com/encryption/ciphertrust-manager">Explore Thales CipherTrust Manager ↗</a></article>
+<article><small>02 / Rotation and isolation</small><h2>How far could one key reach?</h2>
+<p>Use separate keys for different tenants or instances. If one key is exposed, that separation limits how much data it can unlock. Restrict access to essential people and services.</p>
+<p>Rotate keys on a policy-defined schedule and after suspected compromise. Verify that new writes use the new key and test recovery of older backups before retiring the previous version.</p>
+<a href="https://cpl.thalesgroup.com/blog/data-protection/encryption-key-rotation-data-security">Read the Thales key rotation guide ↗</a></article>
+</div></section>
+<p><a href="#defense">Back to the stack ↑</a> · <a href="ai-pqc.html">Next up — AI and post-quantum cryptography →</a></p>
+<script src="stack.js"></script>
+</main></div></body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Breaches &amp; Cost Impact Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav aria-label="Main"><a class="brand" href="index.html"><svg width="29" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="M9 21v-6m7 9V10m7 11v-8"/></svg>Data Protection</a><div><a href="index.html" aria-current="page">Breach dashboard</a><a href="encryption-stack.html">Encryption stack</a><a href="ai-security.html">AI security</a><a href="pqc.html">PQC</a><a href="security-news.html">Security news</a></div></nav>
+    <header>
+      <div>
+        <h1>Data Breaches &amp; Cost Impact Dashboard</h1>
+        <p class="tag">A dashboard you do <strong>NOT</strong> want to be on.</p>
+        <p class="intro">This dashboard highlights selected high-profile breaches from Information is Beautiful (IIB). It does not cover every reported incident. Compare the number of records exposed, reported fines and settlements, and estimates of broader business costs such as incident response and lost sales.</p>
+        <p class="subtitle">Source: <a href="https://informationisbeautiful.net/visualizations/worlds-biggest-data-breaches-hacks/" target="_blank" rel="noopener">Information is Beautiful</a> &middot; Augmented with IBM 2026 Cost of a Data Breach per-record benchmarks &middot; Ref: <a href="https://cpl.thalesgroup.com/data-threat-report" target="_blank" rel="noopener">Thales Data Threat Report</a></p>
+      </div>
+      <details class="badge-note"><summary>How are costs estimated?</summary>
+        <strong>Cost Methodology:</strong> IBM's <em>"Cost per Record"</em> ($130–$196) measures <strong>Total Business Impact</strong> (detection, notification, response &amp; lost business)—<strong>not a regulatory fine</strong>. Where known, <strong>Actual Reported Fines/Settlements</strong> are used; otherwise a <strong>tiered sub-linear model</strong> applies the full IBM rate up to 115k records, then $10/rec (115k–1M), $2/rec (1M–50M), and $0.25/rec (&gt;50M).
+      </details>
+    </header>
+
+    <section class="filters">
+      <div class="filter-group">
+        <label for="filter-search">Search</label>
+        <input id="filter-search" type="text" placeholder="Org, story, sector..." />
+      </div>
+      <div class="filter-group">
+        <label for="filter-sector">Sector</label>
+        <select id="filter-sector"><option value="all">All sectors</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-method">Method</label>
+        <select id="filter-method"><option value="all">All methods</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-sensitivity">Sensitivity</label>
+        <select id="filter-sensitivity">
+          <option value="all">All levels</option>
+          <option value="1">1 · Email / Online</option>
+          <option value="2">2 · SSN / Personal</option>
+          <option value="3">3 · Credit Card</option>
+          <option value="4">4 · Health / Records</option>
+          <option value="5">5 · Full Details</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-basis">Cost Basis</label>
+        <select id="filter-basis"><option value="all">All bases</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-year-min">Year From</label>
+        <input id="filter-year-min" type="number" placeholder="2004" />
+      </div>
+      <div class="filter-group">
+        <label for="filter-year-max">Year To</label>
+        <input id="filter-year-max" type="number" placeholder="2026" />
+      </div>
+      <div class="filter-group">
+        <label for="filter-actuals-only">Verified Fines</label>
+        <label class="filter-check" for="filter-actuals-only">
+          <input id="filter-actuals-only" type="checkbox" />
+          <span>Actuals Only</span>
+        </label>
+      </div>
+      <div class="filter-actions">
+        <button id="reset-filters" class="btn btn-secondary" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Breaches Shown</div>
+        <div class="kpi-value" id="kpi-breaches">—</div>
+        <div class="kpi-sub" id="kpi-breaches-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Records Lost</div>
+        <div class="kpi-value" id="kpi-records">—</div>
+        <div class="kpi-sub" id="kpi-records-sub">—</div>
+      </div>
+      <div class="kpi-card kpi-card-actual">
+        <div class="kpi-label">Verified Actual Fines / Costs</div>
+        <div class="kpi-value" id="kpi-actuals">—</div>
+        <div class="kpi-sub" id="kpi-actuals-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Modeled Business Impact</div>
+        <div class="kpi-value" id="kpi-cost">—</div>
+        <div class="kpi-sub" id="kpi-cost-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Cost / Record</div>
+        <div class="kpi-value" id="kpi-cpr">—</div>
+        <div class="kpi-sub" id="kpi-cpr-sub">—</div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="panel">
+        <h2>Breaches by Year <span>Hover bars for counts</span></h2>
+        <svg id="year-svg" class="year-chart" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="panel">
+        <h2>Records Lost by Sector <span>Top 8 sectors</span></h2>
+        <div id="chart-sector"></div>
+      </div>
+      <div class="panel">
+        <h2>Breaches by Method <span>Incident count</span></h2>
+        <div id="chart-method"></div>
+      </div>
+      <div class="panel">
+        <h2>Estimated Cost by Sensitivity <span>IBM 2026 tiers</span></h2>
+        <div id="chart-sensitivity"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Breach Records <span>Click any row for details</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="organisation">Organisation</th>
+              <th data-sort="year">Year</th>
+              <th data-sort="sector">Sector</th>
+              <th data-sort="method">Method</th>
+              <th data-sort="sensitivity">Sensitivity</th>
+              <th data-sort="recordsLost" class="num">Records Lost</th>
+              <th data-sort="costPerRecord" class="num">Rate/Rec</th>
+              <th data-sort="estimatedCost" class="num">Est. / Actual Cost</th>
+              <th data-sort="costBasis">Cost Basis</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div id="page-info">—</div>
+        <div>
+          <button id="prev-page" type="button">Previous</button>
+          <button id="next-page" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="detail-modal">
+    <h3 id="modal-title"></h3>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-story" id="modal-story"></div>
+    <p id="modal-metrics"></p>
+    <div class="modal-links" id="modal-links"></div>
+    <div style="margin-top:16px; text-align:right;">
+      <button id="close-modal" class="btn" style="width:auto;" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="data/breaches_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
